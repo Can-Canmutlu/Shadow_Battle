@@ -2,7 +2,7 @@ using UnityEngine;
 using TMPro;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
-
+using UnityEngine.SceneManagement;
 
 public class BattleManager : MonoBehaviour
 {
@@ -14,8 +14,12 @@ public class BattleManager : MonoBehaviour
     public int enemyHealth = 2000;
 
 
+    public TextMeshProUGUI playerHealthText;
     public TextMeshProUGUI enemyHealthText;
-    public GameObject gameOverPanel;
+
+
+    public GameObject victoryPanel;
+    public GameObject defeatPanel;
 
 
     public Image playerHealthBar;
@@ -32,9 +36,14 @@ public class BattleManager : MonoBehaviour
         enemyHealthBar.fillAmount = (float)enemyHealth / 2000;
 
 
+        playerHealthText.text = playerHealth + "/1000";
         enemyHealthText.text = enemyHealth + "/2000";
-    }
 
+
+
+        victoryPanel.SetActive(false);
+        defeatPanel.SetActive(false);
+    }
 
     void Update()
     {
@@ -51,31 +60,42 @@ public class BattleManager : MonoBehaviour
 
     public void Attack1()
     {     
+
+
+        if (playerHealth <= 0 || enemyHealth <= 0)
+        {
+            return;
+        }
+
+
             playerAnimator.SetTrigger("Attack_1");
-            attackEffect.Play();
-        
-        
-            if (enemyHealth > 0)
-            {
-              GetHurt(100);
-            }
     }
 
 
     public void Attack2()
     {
-            playerAnimator.SetTrigger("Attack_2");
-            heavyAttackEffect.Play();
 
-            if (enemyHealth > 0)
-            {
-              GetHurt(200);
-            }
+
+        if (playerHealth <= 0 || enemyHealth <= 0)
+        {
+            return;
+        }
+
+
+            playerAnimator.SetTrigger("Attack_2");
     }
 
-
+        
     public void GetHurt(int damage)
     {
+
+
+        if (playerHealth <= 0 || enemyHealth <= 0)
+        {
+            return;
+        }
+
+
         enemyHealth -= damage;
         if (enemyHealth <= 0)
         {
@@ -92,9 +112,91 @@ public class BattleManager : MonoBehaviour
     }
 
 
+    public void PlayerGetHurt(int damage)
+    {
+        if (playerHealth <= 0)
+        {
+            return;
+        }
+
+
+        playerHealth -= damage;
+
+
+        if (playerHealth <= 0)
+        {
+            playerHealth = 0;
+            playerAnimator.SetBool("Death", true);
+
+
+            GameOver();
+
+
+        }
+        else
+        {
+            playerAnimator.SetTrigger("Hurt");
+        }
+
+
+        playerHealthText.text = playerHealth + "/1000";
+        playerHealthBar.fillAmount = (float)playerHealth / 1000;
+    }
+
+
     public void GameOver()
     {
-        enemyAnimator.SetBool("Death", true);
-        gameOverPanel.SetActive(true);
+
+
+        PlayerMovement movement = playerAnimator.GetComponent<PlayerMovement>();
+
+
+        if (movement != null)
+        {
+            movement.enabled = false;
+        }
+
+
+        Rigidbody2D rb = playerAnimator.GetComponent<Rigidbody2D>();
+
+
+        if (rb != null)
+        {
+            rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
+        }
+
+
+        playerAnimator.SetBool("Running", false);
+
+
+        if (enemyHealth <= 0)
+        {
+            enemyAnimator.SetBool("Death", true);
+
+            Invoke(nameof(ShowVictory), 2f);
+        }
+        else if (playerHealth <= 0)
+        {
+            Invoke(nameof(ShowDefeat), 2f);
+        }
+    }
+
+
+    private void ShowVictory()
+    {
+        victoryPanel.SetActive(true);
+    }
+
+
+    private void ShowDefeat()
+    {
+        defeatPanel.SetActive(true);
+    }
+
+
+    public void RestartGame()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }
