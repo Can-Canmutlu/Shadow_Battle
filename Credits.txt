@@ -1,0 +1,33 @@
+SHADOW BATTLE - CREDITS
+
+Game Development:
+Can Canmutlu
+
+Player Character:
+Black Knight - Fellor
+https://fellor.itch.io/black-knight-asset-pack
+
+Boss Character:
+Bringer of Death - Clembod
+https://clembod.itch.io/bringer-of-death-free
+
+Background:
+Dark Castle Interior - Pozac
+https://pozac.itch.io/
+
+Visual Effects:
+Slash Effects FREE - Matthew Guz
+Unity Asset Store
+
+Background Music:
+Goliath by Scott Buckley
+Released under CC BY 4.0
+https://www.scottbuckley.com.au/
+
+Sound Effects:
+AI-generated using ChatGPT / OpenAI
+
+Contribution:
+Programming, Game Mechanics, UI,
+Animation Setup and Audio Integration:
+Can Canmutlu (with ChatGPT assistance)
